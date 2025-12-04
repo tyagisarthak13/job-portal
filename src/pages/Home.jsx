@@ -80,11 +80,11 @@ const Home = () => {
             alt="Zomato"
             className="h-9 sm:h-11 object-contain opacity-80"
           />
-          <img
+          {/* <img
             src={urbanCompany}
             alt="Urban Company"
             className="h-9 sm:h-11 object-contain opacity-80"
-          />
+          /> */}
           <img
             src={tata}
             alt="Tata"
