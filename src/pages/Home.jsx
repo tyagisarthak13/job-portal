@@ -6,7 +6,7 @@ import landingHero from "../assets/landingHero.png";
 import ola from "../assets/ola.png";
 import licious from "../assets/licious.png";
 import tata from "../assets/tata.png";
-import urbanCompany from "../assets/urbanCompany.png";
+// import urbanCompany from "../assets/urbanCompany.png";
 import hdfc from "../assets/hdfc.png";
 import zomato from "../assets/zomato-brand.png";
 import swiggy from "../assets/swiggy.png";
