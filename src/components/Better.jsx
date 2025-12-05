@@ -1,8 +1,9 @@
-// src/components/WhyWorkIndiaBetter.jsx
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { Smartphone, BrainCircuit, Headset } from "lucide-react";
 
 const Better = () => {
+  const navigate = useNavigate();
   const features = [
     {
       title: "Simple Hiring",
@@ -100,6 +101,7 @@ const Better = () => {
               cursor-pointer
               bg-transparent
             "
+            onClick={() => navigate("/choose-role")}
           >
             Post Your Job
           </button>

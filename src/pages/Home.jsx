@@ -6,7 +6,7 @@ import landingHero from "../assets/landingHero.png";
 import ola from "../assets/ola.png";
 import licious from "../assets/licious.png";
 import tata from "../assets/tata.png";
-// import urbanCompany from "../assets/urbanCompany.png";
+import urbanCompany from "../assets/urbanCompany.png";
 import hdfc from "../assets/hdfc.png";
 import zomato from "../assets/zomato-brand.png";
 import swiggy from "../assets/swiggy.png";
@@ -51,7 +51,7 @@ const Home = () => {
 
           <button
             className="w-40 py-3 border border-blue-700 text-blue-700 font-semibold text-sm rounded-xl cursor-pointer"
-            onClick={() => navigate("/search-jobs")}
+            onClick={() => navigate("/choose-role")}
           >
             Get a Job
           </button>
@@ -64,42 +64,22 @@ const Home = () => {
       {/* Partners Section */}
       <section className="w-full bg-slate-50 py-14 flex flex-col items-center">
         {/* Logos Row */}
-        <div className="w-full max-w-7xl px-1 flex items-center justify-between gap-10">
-          <img
-            src={ola}
-            alt="OLA"
-            className="h-9 sm:h-11 object-contain opacity-80"
-          />
-          <img
-            src={swiggy}
-            alt="Swiggy"
-            className="h-9 sm:h-11 object-contain opacity-80"
-          />
-          <img
-            src={zomato}
-            alt="Zomato"
-            className="h-9 sm:h-11 object-contain opacity-80"
-          />
-          {/* <img
-            src={urbanCompany}
-            alt="Urban Company"
-            className="h-9 sm:h-11 object-contain opacity-80"
-          /> */}
-          <img
-            src={tata}
-            alt="Tata"
-            className="h-9 sm:h-11 object-contain opacity-80"
-          />
-          {/* <img
-            src={hdfc}
-            alt="HDFC"
-            className="h-9 sm:h-11 object-contain opacity-80"
-          />
-          <img
-            src={licious}
-            alt="Licious"
-            className="h-9 sm:h-11 object-contain opacity-80"
-          /> */}
+        <div className="w-full max-w-7xl px-1 flex items-center justify-between gap-6 sm:gap-10">
+          {/* Common wrapper for equal sizing */}
+          {[ola, swiggy, zomato, tata, hdfc, licious, urbanCompany].map(
+            (logo, index) => (
+              <div
+                key={index}
+                className="h-10 sm:h-14 w-20 sm:w-24 flex items-center justify-center"
+              >
+                <img
+                  src={logo}
+                  alt="Logo"
+                  className="h-full w-full object-contain opacity-80"
+                />
+              </div>
+            )
+          )}
         </div>
 
         {/* Bottom Text */}

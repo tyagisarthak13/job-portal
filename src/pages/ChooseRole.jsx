@@ -1,16 +1,13 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
 
-import wantJobImg from "../assets/i-want-job-shadow.png";
-import wantHireImg from "../assets/i-want-hire-shadow.png";
+import job from "../assets/job.avif";
+import hire from "../assets/hire.jpg";
 
 const ChooseRole = () => {
   const navigate = useNavigate();
 
-  const handleSelectJob = () => navigate("/search-jobs");
-  const handleSelectHire = () => navigate("/post-job");
-
-  // If user clicks outside → go back home
+  // If user clicks outside modal → go back home
   const closeModal = () => navigate("/");
 
   return (
@@ -29,44 +26,58 @@ const ChooseRole = () => {
         {/* Two Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full">
           {/* WANT A JOB */}
-          <button
-            onClick={handleSelectJob}
-            className="group relative rounded-2xl overflow-hidden shadow-lg cursor-pointer"
+          <a
+            href="https://www.google.com/" // ⬅️ Replace with your job URL
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group rounded-2xl overflow-hidden shadow-xl cursor-pointer bg-white block"
           >
-            <img
-              src={wantJobImg}
-              className="w-full h-full object-cover"
-              alt="I want a job"
-            />
-            <p className="absolute left-6 top-6 text-white text-xl font-semibold">
-              I want a job
-            </p>
-          </button>
+            {/* Fixed equal height image container */}
+            <div className="h-40 sm:h-48 w-full overflow-hidden">
+              <img
+                src={job}
+                alt="I want a job"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+
+            {/* Text */}
+            <div className="py-4 text-center">
+              <p className="text-lg font-semibold text-slate-900">
+                I want a Job
+              </p>
+              <p className="text-[13px] text-blue-600 font-medium uppercase tracking-wide mt-1">
+                Get Started →
+              </p>
+            </div>
+          </a>
 
           {/* WANT TO HIRE */}
-          <button
-            onClick={handleSelectHire}
-            className="group relative rounded-2xl overflow-hidden shadow-lg cursor-pointer"
+          <a
+            href="https://www.google.com/" // ⬅️ Replace with your hire URL
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group rounded-2xl overflow-hidden shadow-xl cursor-pointer bg-white block"
           >
-            <img
-              src={wantHireImg}
-              className="w-full h-full object-cover"
-              alt="I want to hire people"
-            />
-            <p className="absolute left-6 top-6 text-white text-xl font-semibold">
-              I want to hire people
-            </p>
-          </button>
-        </div>
+            {/* Fixed equal height image container */}
+            <div className="h-40 sm:h-48 w-full overflow-hidden">
+              <img
+                src={hire}
+                alt="I want to hire people"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
 
-        {/* Hindi links below */}
-        <div className="mt-6 flex flex-col sm:flex-row justify-center gap-8 text-blue-700 text-sm">
-          <button onClick={handleSelectJob} className="hover:underline">
-            मुझे नौकरी चाहिए
-          </button>
-          <button onClick={handleSelectHire} className="hover:underline">
-            मुझे लोग काम पे रखने है
-          </button>
+            {/* Text */}
+            <div className="py-4 text-center">
+              <p className="text-lg font-semibold text-slate-900">
+                I want to Hire
+              </p>
+              <p className="text-[13px] text-blue-600 font-medium uppercase tracking-wide mt-1">
+                Get Started →
+              </p>
+            </div>
+          </a>
         </div>
       </div>
     </div>

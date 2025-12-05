@@ -14,6 +14,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
 import Terms from "./pages/Terms.jsx";
 import Pricing from "./pages/Pricing.jsx";
 import ChooseRole from "./pages/ChooseRole.jsx";
+import FAQPage from "./pages/FAQPage.jsx";
 
 const router = createBrowserRouter([
   {
@@ -55,6 +56,10 @@ const router = createBrowserRouter([
       {
         path: "choose-role",
         element: <ChooseRole />,
+      },
+      {
+        path: "faq",
+        element: <FAQPage />,
       },
     ],
   },

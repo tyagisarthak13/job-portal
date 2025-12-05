@@ -1,10 +1,11 @@
-// src/components/EasySteps.jsx
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import postAJob from "../assets/post-a-job.svg";
 import getVerified from "../assets/get-verified.svg";
 import getCallsHire from "../assets/get-calls-hire.svg";
 
 const EasySteps = () => {
+  const navigate = useNavigate();
   const steps = [
     {
       title: "Post a Job",
@@ -86,7 +87,7 @@ const EasySteps = () => {
         <div className="mt-18 flex justify-center">
           <button
             className="
-              bg-blue-300
+              bg-[#2E44C9]
               text-white 
               text-lg 
               font-semibold 
@@ -96,6 +97,7 @@ const EasySteps = () => {
               shadow-md
               cursor-pointer
             "
+            onClick={() => navigate("/choose-role")}
           >
             Post Your Job
           </button>

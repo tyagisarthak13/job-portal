@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 
 const Reviews = () => {
@@ -51,42 +51,32 @@ const Reviews = () => {
       text: "WorkIndia consistently provided relevant profiles. Helped us hire delivery staff fast. Their process is reliable and effective.",
       rating: 5,
     },
-    {
-      name: "Neha Gupta",
-      role: "Clinic Owner",
-      initials: "N",
-      title: "Hassle-free hiring",
-      text: "The app made it easy to find experienced staff. Very organized and time-saving. Will surely use it for future openings.",
-      rating: 5,
-    },
-    {
-      name: "Rohit Sheth",
-      role: "Event Agency Owner",
-      initials: "R",
-      title: "Perfect for urgent hiring",
-      text: "Needed people on short notice and WorkIndia delivered. Got trained candidates quickly. Excellent for last-minute requirements.",
-      rating: 5,
-    },
   ];
 
-  const [index, setIndex] = useState(0); // starting index of visible reviews
+  const [index, setIndex] = useState(0);
 
-  const maxIndex = Math.max(0, reviews.length - 2); // since we show 2 at a time
+  // Auto-change every 15s
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIndex((prev) => (prev + 1) % reviews.length);
+    }, 10000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   const handlePrev = () => {
-    setIndex((prev) => (prev <= 0 ? maxIndex : prev - 2));
+    setIndex((prev) => (prev - 1 + reviews.length) % reviews.length);
   };
 
   const handleNext = () => {
-    setIndex((prev) => (prev >= maxIndex ? 0 : prev + 2));
+    setIndex((prev) => (prev + 1) % reviews.length);
   };
 
-  const visibleReviews = reviews.slice(index, index + 2);
+  const nextIndex = (index + 1) % reviews.length;
 
   return (
     <section className="w-full bg-white py-16 flex justify-center">
       <div className="w-[95%] max-w-7xl">
-        {/* Heading */}
         <h2 className="text-3xl sm:text-4xl font-semibold text-slate-800 mb-10">
           Employer Reviews
           <span className="block relative w-fit mt-1">
@@ -94,102 +84,76 @@ const Reviews = () => {
           </span>
         </h2>
 
-        {/* Reviews container */}
-        <div className="relative">
-          {/* White card background for both reviews */}
-          <div className="grid grid-cols-1 md:grid-cols-2 bg-white rounded-2xl border border-slate-100 shadow-md overflow-hidden">
-            {visibleReviews.map((review, idx) => (
-              <article
-                key={idx}
-                className="p-8 sm:p-10 border-slate-100 last:border-l md:last:border-l md:border-l"
-              >
-                {/* Top row: avatar + name + rating */}
-                <div className="flex items-start justify-between gap-4 mb-4">
-                  <div className="flex items-center gap-4">
-                    {/* Avatar */}
-                    <div className="h-12 w-12 rounded-full bg-pink-600 flex items-center justify-center text-white text-lg font-semibold">
-                      {review.initials}
-                    </div>
-                    <div>
-                      <p className="text-base font-semibold text-slate-800">
-                        {review.name}
-                      </p>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        {review.role}
-                      </p>
-                    </div>
-                  </div>
+        <div className="relative flex items-center justify-between gap-6">
+          {/* Left Review (Active) */}
+          <div
+            className="w-full md:w-1/2 relative bg-white rounded-2xl border border-slate-100 shadow-md p-8 sm:p-10"
+            data-aos="fade-left"
+            data-aos-duration="600"
+            key={index}
+          >
+            {/* Left Arrow */}
+            <button
+              onClick={handlePrev}
+              className="absolute left-[-15px] top-1/2 -translate-y-1/2 
+    bg-[#3B4EB5] text-white h-8 w-8 md:h-10 md:w-10 
+    rounded-full flex items-center justify-center shadow-md z-20"
+            >
+              <ChevronLeft className="h-5 w-5 cursor-pointer" />
+            </button>
 
-                  {/* Stars */}
-                  <div className="flex items-center gap-1">
-                    {Array.from({ length: review.rating }).map((_, i) => (
-                      <Star
-                        key={i}
-                        className="h-4 w-4 fill-yellow-400 text-yellow-400"
-                      />
-                    ))}
-                  </div>
-                </div>
+            {/* Right Arrow */}
+            <button
+              onClick={handleNext}
+              className="absolute right-[-15px] top-1/2 -translate-y-1/2 
+    bg-[#3B4EB5] text-white h-8 w-8 md:h-10 md:w-10 
+    rounded-full flex items-center justify-center shadow-md z-20"
+            >
+              <ChevronRight className="h-5 w-5 cursor-pointer" />
+            </button>
 
-                {/* Title in quotes */}
-                <p className="text-sm sm:text-base font-semibold text-slate-800 mb-3">
-                  &quot;{review.title}&quot;
-                </p>
-
-                {/* Body text */}
-                <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
-                  {review.text}
-                </p>
-              </article>
-            ))}
+            <ReviewCard {...reviews[index]} />
           </div>
 
-          {/* Left arrow */}
-          <button
-            type="button"
-            onClick={handlePrev}
-            className="
-              hidden md:flex
-              items-center justify-center
-              h-10 w-10
-              rounded-full
-              bg-[#3B4EB5]
-              text-white
-              shadow-md
-              absolute
-              left-[-20px]
-              top-1/2
-              -translate-y-1/2
-              cursor-pointer
-            "
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-
-          {/* Right arrow */}
-          <button
-            type="button"
-            onClick={handleNext}
-            className="
-              hidden md:flex
-              items-center justify-center
-              h-10 w-10
-              rounded-full
-              bg-[#3B4EB5]
-              text-white
-              shadow-md
-              absolute
-              right-[-20px]
-              top-1/2
-              -translate-y-1/2
-              cursor-pointer
-            "
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
+          {/* Right Review (Blurred & less important) */}
+          <div className="hidden md:block w-1/2 relative bg-white rounded-2xl border border-slate-100 shadow-md p-8 sm:p-10 opacity-60 blur-[2px] scale-[0.97]">
+            <ReviewCard {...reviews[nextIndex]} />
+          </div>
         </div>
       </div>
     </section>
+  );
+};
+
+const ReviewCard = ({ initials, name, role, rating, title, text }) => {
+  return (
+    <article>
+      <div className="flex items-start justify-between gap-4 mb-4">
+        <div className="flex items-center gap-4">
+          <div className="h-12 w-12 rounded-full bg-pink-600 flex items-center justify-center text-white text-lg font-semibold">
+            {initials}
+          </div>
+          <div>
+            <p className="text-base font-semibold text-slate-800">{name}</p>
+            <p className="text-xs text-slate-500 mt-0.5">{role}</p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1">
+          {Array.from({ length: rating }).map((_, i) => (
+            <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+          ))}
+        </div>
+      </div>
+
+      <p className="text-sm sm:text-base font-semibold text-slate-800 mb-3">
+        &quot;{title}&quot;
+      </p>
+
+      <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+        {text}
+      </p>
+    </article>
   );
 };
 

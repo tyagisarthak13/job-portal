@@ -9,8 +9,10 @@ import {
   ExternalLink,
 } from "lucide-react";
 
-import hire from "../assets/i-want-hire-shadow.png";
-import job from "../assets/i-want-job-shadow.png";
+import { Link } from "react-router-dom";
+
+import job from "../assets/job.avif";
+import hire from "../assets/hire.jpg";
 
 const Footer = () => {
   return (
@@ -33,112 +35,143 @@ const Footer = () => {
 
         {/* Social Icons */}
         <div className="flex items-center gap-8 mt-4 mb-10">
-          <Facebook className="h-7 w-7 opacity-90 cursor-pointer" />
-          <Linkedin className="h-7 w-7 opacity-90 cursor-pointer" />
-          <Twitter className="h-7 w-7 opacity-90 cursor-pointer" />
-          <Youtube className="h-7 w-7 opacity-90 cursor-pointer" />
-          <Instagram className="h-7 w-7 opacity-90 cursor-pointer" />
+          <a
+            href="https://www.facebook.com/share/1JPyqQzsJ1/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cursor-pointer"
+          >
+            <Facebook className="h-7 w-7 opacity-90 hover:opacity-100" />
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/imtc-gurmeet-52b8b6392/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cursor-pointer"
+          >
+            <Linkedin className="h-7 w-7 opacity-90 hover:opacity-100" />
+          </a>
+
+          <a
+            href="https://www.youtube.com/@IMTCPAYMENTSOLUTIONLLP"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cursor-pointer"
+          >
+            <Youtube className="h-7 w-7 opacity-90 hover:opacity-100" />
+          </a>
+
+          <a
+            href="https://www.instagram.com/imtc_payment/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cursor-pointer"
+          >
+            <Instagram className="h-7 w-7 opacity-90 hover:opacity-100" />
+          </a>
         </div>
 
-        {/* Footer Links */}
+        {/* Footer Links (Updated to <Link>) */}
         <div className="flex flex-wrap justify-center gap-6 text-sm opacity-90 mb-12">
-          <span className="cursor-pointer hover:underline">About</span>
-          <span className="cursor-pointer hover:underline">Careers</span>
-          <span className="cursor-pointer hover:underline">Culture</span>
-          <span className="cursor-pointer hover:underline">Contact Us</span>
-          <span className="cursor-pointer hover:underline">Interview Tips</span>
-          <span className="cursor-pointer hover:underline">Sitemap</span>
-          <span className="cursor-pointer hover:underline">Privacy</span>
-          <span className="cursor-pointer hover:underline">Refund Policy</span>
-          <span className="cursor-pointer hover:underline">Terms</span>
-          <span className="cursor-pointer hover:underline">
-            Free Job Alerts
-          </span>
+          <Link to="/about" className="cursor-pointer hover:underline">
+            About Us
+          </Link>
+
+          <Link to="/contact" className="cursor-pointer hover:underline">
+            Contact
+          </Link>
+
+          <Link to="/interview-tips" className="cursor-pointer hover:underline">
+            Interview Tips
+          </Link>
+
+          <Link to="/pricing" className="cursor-pointer hover:underline">
+            Pricing
+          </Link>
+
+          <Link to="/privacy-policy" className="cursor-pointer hover:underline">
+            Privacy Policy
+          </Link>
+
+          <Link to="/refund-policy" className="cursor-pointer hover:underline">
+            Refund Policy
+          </Link>
+
+          <Link to="/terms" className="cursor-pointer hover:underline">
+            Terms & Conditions
+          </Link>
+
+          <Link to="/faq" className="cursor-pointer hover:underline">
+            FAQs
+          </Link>
         </div>
 
         {/* Bottom Cards */}
         <div className="w-full max-w-5xl grid grid-cols-1 sm:grid-cols-2 gap-8 mt-6 justify-items-center">
           {/* Hire Card */}
-          <div
+          <a
+            href="https://www.google.com/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="
-              relative
-              cursor-pointer
-              rounded-2xl
-              overflow-hidden
+              relative block rounded-2xl overflow-hidden 
               shadow-[0_10px_30px_rgba(0,0,0,0.35)]
+              bg-white cursor-pointer group
+              w-[420px] max-w-full
             "
-            style={{
-              width: "420px",
-              maxWidth: "100%",
-            }}
           >
-            {/* Image IS the card - Fixed to cover entire area */}
-            <img
-              src={hire}
-              alt="I want to Hire"
-              className="block w-full h-full object-cover"
-            />
-
-            {/* Overlay content */}
-            <div className="absolute inset-0 px-6 py-5 flex flex-col justify-between">
-              {/* Title + arrow */}
-              <div className="flex items-center justify-end gap-3 mt-2">
-                <h4 className="text-2xl font-semibold text-white">
-                  I want to Hire
-                </h4>
-                <div className="flex items-center justify-center h-10 w-10 rounded-full bg-white text-[#2E44C9]">
-                  <ArrowRight className="h-5 w-5" />
-                </div>
-              </div>
-
-              {/* Bottom CTA */}
-              <button className="flex items-center justify-end gap-2 text-xs sm:text-sm text-white opacity-95">
-                <span>Post a New Job</span>
-                <ExternalLink className="h-4 w-4" />
-              </button>
+            {/* Image */}
+            <div className="h-44 sm:h-52 w-full overflow-hidden">
+              <img
+                src={hire}
+                alt="I want to Hire"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
             </div>
-          </div>
+
+            {/* Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+
+            {/* Content */}
+            <div className="absolute inset-0 px-6 py-5 flex flex-col justify-between">
+              <p className="text-[13px] text-[#2E44C9] font-medium uppercase tracking-wide text-right">
+                Post a Job →
+              </p>
+            </div>
+          </a>
 
           {/* Job Card */}
-          <div
+          <a
+            href="https://www.google.com/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="
-              relative
-              cursor-pointer
-              rounded-2xl
-              overflow-hidden
+              relative block rounded-2xl overflow-hidden 
               shadow-[0_10px_30px_rgba(0,0,0,0.35)]
+              bg-white cursor-pointer group
+              w-[420px] max-w-full
             "
-            style={{
-              width: "420px",
-              maxWidth: "100%",
-            }}
           >
-            {/* Image IS the card - Fixed to cover entire area */}
-            <img
-              src={job}
-              alt="I want a Job"
-              className="block w-full h-full object-cover"
-            />
-
-            {/* Overlay content */}
-            <div className="absolute inset-0 px-6 py-5 flex flex-col justify-between">
-              {/* Title + arrow */}
-              <div className="flex items-center justify-end gap-3 mt-2">
-                <h4 className="text-2xl font-semibold text-white">
-                  I want a Job
-                </h4>
-                <div className="flex items-center justify-center h-10 w-10 rounded-full bg-white text-[#2E44C9]">
-                  <ArrowRight className="h-5 w-5" />
-                </div>
-              </div>
-
-              {/* Bottom CTA */}
-              <button className="flex items-center justify-end gap-2 text-xs sm:text-sm text-white opacity-95">
-                <span>Download the App</span>
-                <ExternalLink className="h-4 w-4" />
-              </button>
+            {/* Image */}
+            <div className="h-44 sm:h-52 w-full overflow-hidden">
+              <img
+                src={job}
+                alt="I want a Job"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
             </div>
-          </div>
+
+            {/* Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+
+            {/* Content */}
+            <div className="absolute inset-0 px-6 py-5 flex flex-col justify-between">
+              <p className="text-[13px] text-[#2E44C9] font-medium uppercase tracking-wide text-right">
+                Get Started →
+              </p>
+            </div>
+          </a>
         </div>
       </div>
     </footer>

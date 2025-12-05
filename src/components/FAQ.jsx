@@ -53,14 +53,15 @@ const FAQ = () => {
   };
 
   return (
-    <section className="w-full bg-white py-16">
-      {/* LEFT-ALIGNED CONTAINER */}
-      <div className="w-[95%] max-w-5xl ml-20 pl-0">
+    <section className="w-full bg-white py-10 sm:py-16">
+      {/* Responsive container */}
+      <div className="w-[94%] max-w-5xl mx-auto lg:ml-20 lg:mr-0 pl-0">
         {/* Heading */}
-        <h2 className="text-4xl font-semibold text-slate-900 mb-10 text-left">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-8 sm:mb-10 text-left">
           Frequently Asked Questions (Employer)
-          <span className="block relative w-fit mt-1">
-            <span className="absolute left-0 h-[3px] w-36 bg-yellow-400"></span>
+          <span className="block relative mt-2">
+            {/* Responsive underline */}
+            <span className="absolute left-0 h-[3px] w-24 sm:w-40 md:w-56 lg:w-64 bg-yellow-400"></span>
           </span>
         </h2>
 
@@ -74,21 +75,21 @@ const FAQ = () => {
                 <button
                   type="button"
                   onClick={() => toggle(idx)}
-                  className="w-full flex items-center gap-3 py-5 text-left"
+                  className="w-full flex items-center gap-3 py-4 sm:py-5 text-left"
                 >
                   <ChevronDown
                     className={`h-5 w-5 text-slate-600 transition-transform ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />
-                  <span className="text-lg font-medium text-[#2347A2]">
+                  <span className="text-base sm:text-lg font-medium text-[#2347A2]">
                     {item.question}
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div className="pl-8 pr-3 pb-5">
-                    <p className="text-[16px] leading-relaxed text-slate-700">
+                  <div className="pl-8 pr-2 sm:pr-3 pb-4 sm:pb-5">
+                    <p className="text-sm sm:text-[16px] leading-relaxed text-slate-700">
                       {item.answer}
                     </p>
                   </div>
