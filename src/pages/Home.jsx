@@ -85,8 +85,8 @@ const Home = () => {
         {/* Bottom Text */}
         <p className="mt-10 text-lg sm:text-2xl text-slate-800 font-semibold text-center px-6 leading-snug">
           38L+ top companies trust{" "}
-          <span className="text-blue-700">WorkIndia</span> for their hiring
-          needs.
+          <span className="text-blue-700">IMTC Global Manpower</span> for their
+          hiring needs.
         </p>
       </section>
 

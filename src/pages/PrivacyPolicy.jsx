@@ -115,7 +115,7 @@ const PrivacyPolicy = () => {
             <p>
               For privacy-related queries, reach out at:
               <br />
-              <strong>privacy@workindia-clone.com</strong>
+              <strong>privacy@imtcglobalmanpower.com</strong>
             </p>
           </div>
         </div>

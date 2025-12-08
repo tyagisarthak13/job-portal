@@ -125,7 +125,7 @@ const Terms = () => {
             <p>
               For terms-related concerns, email:
               <br />
-              <strong>legal@workindia-clone.com</strong>
+              <strong>legal@imtcglobalmanpower.com</strong>
             </p>
           </div>
         </div>

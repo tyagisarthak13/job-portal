@@ -178,15 +178,16 @@ const SearchCandidateDatabase = () => {
 
             {/* Search button */}
             <button
-              type="submit"
+              type="button" // <-- important!
+              onClick={() => window.open("https://www.google.com", "_blank")}
               className="
-                sm:w-12 w-full
-                flex items-center justify-center
-                rounded-xl bg-blue-700
-                px-4 py-2.5
-                text-white
-                hover:bg-blue-800
-              "
+    sm:w-12 w-full
+    flex items-center justify-center
+    rounded-xl bg-blue-700
+    px-4 py-2.5 cursor-pointer
+    text-white
+    hover:bg-blue-800 
+  "
             >
               <Search className="h-4 w-4" />
             </button>

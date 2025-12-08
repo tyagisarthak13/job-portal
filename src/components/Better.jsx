@@ -49,7 +49,8 @@ const Better = () => {
       <div className="relative z-10 w-[95%] max-w-7xl mx-auto flex flex-col items-center">
         {/* HEADING */}
         <h2 className="text-3xl sm:text-4xl font-semibold mb-12 text-center">
-          What makes <span className="font-bold">WorkIndia</span> better?
+          What makes <span className="font-bold">IMTC Global Manpower</span>{" "}
+          better?
           <span className="block relative w-fit mx-auto mt-1">
             <span className="absolute left-0 right-0 mx-auto h-[3px] w-32 bg-yellow-400" />
           </span>

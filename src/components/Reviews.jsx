@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const Reviews = () => {
   const reviews = [
@@ -16,7 +17,7 @@ const Reviews = () => {
       role: "Cars24",
       initials: "S",
       title: "Right candidate at an affordable price",
-      text: "WorkIndia saved us hours by filtering relevant candidates. Very efficient in sourcing quality profiles. Impressed with their speed.",
+      text: "IMTC Global Manpower saved us hours by filtering relevant candidates. Very efficient in sourcing quality profiles. Impressed with their speed.",
       rating: 5,
     },
     {
@@ -48,27 +49,31 @@ const Reviews = () => {
       role: "Logistics Manager",
       initials: "V",
       title: "Reliable hiring platform",
-      text: "WorkIndia consistently provided relevant profiles. Helped us hire delivery staff fast. Their process is reliable and effective.",
+      text: "IMTC Global Manpower consistently provided relevant profiles. Helped us hire delivery staff fast. Their process is reliable and effective.",
       rating: 5,
     },
   ];
 
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(1); // 1 = next, -1 = prev
 
-  // Auto-change every 15s
+  // Auto-change every 10s
   useEffect(() => {
     const interval = setInterval(() => {
+      setDirection(1);
       setIndex((prev) => (prev + 1) % reviews.length);
     }, 10000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [reviews.length]);
 
   const handlePrev = () => {
+    setDirection(-1);
     setIndex((prev) => (prev - 1 + reviews.length) % reviews.length);
   };
 
   const handleNext = () => {
+    setDirection(1);
     setIndex((prev) => (prev + 1) % reviews.length);
   };
 
@@ -86,12 +91,7 @@ const Reviews = () => {
 
         <div className="relative flex items-center justify-between gap-6">
           {/* Left Review (Active) */}
-          <div
-            className="w-full md:w-1/2 relative bg-white rounded-2xl border border-slate-100 shadow-md p-8 sm:p-10"
-            data-aos="fade-left"
-            data-aos-duration="600"
-            key={index}
-          >
+          <div className="w-full md:w-1/2 relative bg-white rounded-2xl border border-slate-100 shadow-md p-8 sm:p-10">
             {/* Left Arrow */}
             <button
               onClick={handlePrev}
@@ -112,7 +112,18 @@ const Reviews = () => {
               <ChevronRight className="h-5 w-5 cursor-pointer" />
             </button>
 
-            <ReviewCard {...reviews[index]} />
+            <AnimatePresence mode="wait" custom={direction}>
+              <motion.div
+                key={index}
+                custom={direction}
+                initial={{ x: direction === 1 ? 40 : -40, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={{ x: direction === 1 ? -40 : 40, opacity: 0 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
+              >
+                <ReviewCard {...reviews[index]} />
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           {/* Right Review (Blurred & less important) */}

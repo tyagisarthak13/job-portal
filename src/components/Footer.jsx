@@ -115,11 +115,11 @@ const Footer = () => {
             target="_blank"
             rel="noopener noreferrer"
             className="
-              relative block rounded-2xl overflow-hidden 
-              shadow-[0_10px_30px_rgba(0,0,0,0.35)]
-              bg-white cursor-pointer group
-              w-[420px] max-w-full
-            "
+    relative block rounded-2xl overflow-hidden 
+    shadow-[0_10px_30px_rgba(0,0,0,0.35)]
+    bg-white cursor-pointer group
+    w-[420px] max-w-full
+  "
           >
             {/* Image */}
             <div className="h-44 sm:h-52 w-full overflow-hidden">
@@ -134,10 +134,18 @@ const Footer = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
 
             {/* Content */}
-            <div className="absolute inset-0 px-6 py-5 flex flex-col justify-between">
-              <p className="text-[13px] text-[#2E44C9] font-medium uppercase tracking-wide text-right">
+            <div className="absolute inset-0 px-3 py-5 flex flex-col justify-end cursor-pointer">
+              <button
+                className="
+        bg-white/90 backdrop-blur-sm
+        text-blue-700 font-semibold text-sm
+        px-5 py-2 rounded-full 
+        shadow-md hover:bg-white transition
+        self-end cursor-pointer
+      "
+              >
                 Post a Job →
-              </p>
+              </button>
             </div>
           </a>
 
@@ -147,11 +155,11 @@ const Footer = () => {
             target="_blank"
             rel="noopener noreferrer"
             className="
-              relative block rounded-2xl overflow-hidden 
-              shadow-[0_10px_30px_rgba(0,0,0,0.35)]
-              bg-white cursor-pointer group
-              w-[420px] max-w-full
-            "
+    relative block rounded-2xl overflow-hidden 
+    shadow-[0_10px_30px_rgba(0,0,0,0.35)]
+    bg-white cursor-pointer group
+    w-[420px] max-w-full
+  "
           >
             {/* Image */}
             <div className="h-44 sm:h-52 w-full overflow-hidden">
@@ -166,10 +174,18 @@ const Footer = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
 
             {/* Content */}
-            <div className="absolute inset-0 px-6 py-5 flex flex-col justify-between">
-              <p className="text-[13px] text-[#2E44C9] font-medium uppercase tracking-wide text-right">
+            <div className="absolute inset-0 px-3 py-5 flex flex-col justify-end cursor-pointer">
+              <button
+                className="
+        bg-white/90 backdrop-blur-sm
+        text-blue-700 font-semibold text-sm
+        px-5 py-2 rounded-full 
+        shadow-md hover:bg-white transition
+        self-end cursor-pointer
+      "
+              >
                 Get Started →
-              </p>
+              </button>
             </div>
           </a>
         </div>
