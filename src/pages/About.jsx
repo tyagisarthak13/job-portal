@@ -145,10 +145,6 @@ const About = () => {
                 <li>
                   • Global Standards – Aligned with labour laws &amp; norms
                 </li>
-                <li>
-                  • Innovation – AI-based sourcing &amp; digital onboarding
-                </li>
-                <li>• Long-Term Commitment – Relationships built on trust</li>
               </ul>
             </div>
           </div>
@@ -442,7 +438,7 @@ const About = () => {
           </p>
 
           <div className="text-center text-lg font-semibold">
-            📍 Mumbai, India <br />
+            📍 Noida, India <br />
             📞 +91 XXXXXXXXXX <br />
             📧 info@imtcglobalmanpower.com <br />
             🌐 www.imtcglobalmanpower.com

@@ -24,33 +24,29 @@ const EasySteps = () => {
     },
   ];
 
+  const SVG_COLOR = "#4F64D9"; // A slightly lighter/more pastel blue than the button
+
   return (
     <section className="relative w-full bg-white pb-24 flex flex-col items-center -mt-4">
-      {/* DOUBLE WAVE TOP SHAPE */}
-      <div className="w-full overflow-hidden">
+      {/* NEW SVG - Clean, simple, concave curve */}
+      <div className="w-full overflow-hidden leading-none">
         <svg
-          viewBox="0 0 1440 220"
-          className="w-full h-60"
+          viewBox="0 0 1440 100"
+          className="w-full h-auto"
+          preserveAspectRatio="none"
           xmlns="http://www.w3.org/2000/svg"
         >
+          {/* Path for a clean, downward (concave) curve */}
           <path
-            fill="#a2d9ff"
-            d="
-      M0,120
-      C300,10 600,10 900,120
-      C1200,230 1350,60 1440,100
-      V180
-      C1350,160 1200,240 900,180
-      C600,120 300,240 0,180
-      Z
-    "
+            fill={SVG_COLOR}
+            d="M0,0 L0,50 C360,90 1080,90 1440,50 L1440,0 Z"
           />
         </svg>
       </div>
 
-      {/* CONTENT CONTAINER */}
+      {/* CONTENT CONTAINER - Original structure restored */}
       <div className="mt-6 w-[95%] max-w-7xl flex flex-col">
-        {/* HEADING */}
+        {/* HEADING - Original structure restored */}
         <h2 className="text-3xl sm:text-4xl font-bold text-slate-800 mb-2 text-left">
           Get started in{" "}
           <span className="relative">
@@ -59,23 +55,23 @@ const EasySteps = () => {
           </span>
         </h2>
 
-        {/* STEPS GRID */}
+        {/* STEPS GRID - Original structure restored */}
         <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-20 place-items-center">
           {steps.map((step, index) => (
             <div key={index} className="flex flex-col items-center text-center">
-              {/* IMAGE */}
+              {/* IMAGE - Original structure restored */}
               <img
                 src={step.image}
                 alt={step.title}
                 className="h-48 sm:h-60 object-contain mb-6"
               />
 
-              {/* TITLE */}
+              {/* TITLE - Original structure restored */}
               <p className="text-xl text-slate-800 font-semibold mb-3">
                 {step.title}
               </p>
 
-              {/* DESCRIPTION */}
+              {/* DESCRIPTION - Original structure restored */}
               <p className="text-sm sm:text-base text-slate-600 max-w-[250px] leading-relaxed">
                 {step.text}
               </p>
@@ -83,7 +79,7 @@ const EasySteps = () => {
           ))}
         </div>
 
-        {/* POST JOB BUTTON */}
+        {/* POST JOB BUTTON - Original structure restored */}
         <div className="mt-18 flex justify-center">
           <button
             className="

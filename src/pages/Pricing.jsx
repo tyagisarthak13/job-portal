@@ -5,7 +5,7 @@ const plans = [
   {
     name: "30 Days Plan",
     subtitle: "Hire for one role at a time.",
-    price: "₹ 2350",
+    priceInINR: 2350,
     features: [
       "Unlimited Candidate Responses",
       "Valid for 30 days",
@@ -17,7 +17,7 @@ const plans = [
   {
     name: "90 Days Plan",
     subtitle: "Hire for one role at a time.",
-    price: "₹ 4999",
+    priceInINR: 4999,
     features: [
       "Unlimited Candidate Responses",
       "Valid for 90 days",
@@ -29,7 +29,7 @@ const plans = [
   {
     name: "365 Days Plan",
     subtitle: "Best for recurring hiring needs.",
-    price: "₹ 11000",
+    priceInINR: 11000,
     features: [
       "Unlimited Candidate Responses",
       "Valid for 365 days",
@@ -40,18 +40,63 @@ const plans = [
   },
 ];
 
+// Display currencies
+const currencyOptions = [
+  { code: "INR", label: "INR (₹)" },
+  { code: "USD", label: "USD ($)" },
+  { code: "EUR", label: "EUR (€)" },
+];
+
+// Static conversion rates from INR (you can later fetch these from an API)
+const conversionRates = {
+  INR: 1,
+  USD: 0.012, // 1 INR = 0.012 USD (approx)
+  EUR: 0.011, // 1 INR = 0.011 EUR (approx)
+};
+
 const Pricing = () => {
-  const [selectedPlan, setSelectedPlan] = useState(1); // 90 days is default
+  const [selectedPlan, setSelectedPlan] = useState(1); // 90 days default
+  const [currency, setCurrency] = useState("INR");
+
+  const formatPrice = (priceInINR) => {
+    const rate = conversionRates[currency] || 1;
+    const converted = priceInINR * rate;
+
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency,
+      maximumFractionDigits: 0, // remove decimals, set to 2 if you want 2 decimals
+    }).format(converted);
+  };
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-[#eef2ff] via-[#f5f7ff] to-white">
       {/* Heading */}
-      <section className="w-full flex justify-center pt-10 pb-6">
-        <div className="w-[95%] max-w-6xl text-center">
+      <section className="w-full flex justify-center pt-10 pb-4">
+        <div className="w-[95%] max-w-6xl text-center flex flex-col gap-3">
           <h1 className="text-3xl sm:text-4xl font-semibold text-slate-900">
             Post unlimited jobs,{" "}
             <span className="text-blue-700">get unlimited calls!</span>
           </h1>
+
+          {/* Currency selector */}
+          <div className="flex justify-center">
+            <div className="inline-flex items-center gap-2 text-sm">
+              <span className="text-slate-600">Currency:</span>
+              <select
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value)}
+                className="border border-slate-300 rounded-md px-2 py-1 text-sm bg-white 
+                           focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+              >
+                {currencyOptions.map((c) => (
+                  <option key={c.code} value={c.code}>
+                    {c.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -81,7 +126,7 @@ const Pricing = () => {
                   </h2>
                   <p className="mt-1 text-sm text-slate-500">{plan.subtitle}</p>
                   <p className="mt-5 text-3xl font-semibold text-slate-900">
-                    {plan.price}
+                    {formatPrice(plan.priceInINR)}
                   </p>
                 </div>
 

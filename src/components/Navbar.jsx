@@ -60,7 +60,14 @@ const Navbar = () => {
       <div ref={menuRef}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
           {/* Logo */}
-          <Link to="/" onClick={handleNavigate} className="flex items-center">
+          <Link
+            to="/"
+            onClick={(e) => {
+              e.preventDefault();
+              window.location.href = "/"; // force reload always
+            }}
+            className="flex items-center cursor-pointer"
+          >
             <img
               src={logo}
               alt="Logo"
@@ -111,7 +118,16 @@ const Navbar = () => {
                 to="/refund-policy"
                 onNavigate={handleNavigate}
               />
-              <LinkItem label="FAQs" to="/faq" onNavigate={handleNavigate} />
+              {/* FAQ - scroll to section on Home and close menus */}
+              <button
+                onClick={() => {
+                  handleNavigate();
+                  scrollToSection("faq-section");
+                }}
+                className="block w-full px-4 py-2 text-left text-[14px] text-slate-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer"
+              >
+                FAQs
+              </button>
             </Dropdown>
 
             {/* Company */}
@@ -164,7 +180,10 @@ const Navbar = () => {
           </div>
 
           {/* Mobile menu toggle */}
-          <button className="lg:hidden p-1.5" onClick={() => setOpen(!open)}>
+          <button
+            className="lg:hidden p-1.5"
+            onClick={() => setOpen((prev) => !prev)}
+          >
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
@@ -195,7 +214,7 @@ const Navbar = () => {
                   { label: "Start Hiring", to: "/choose-role" },
                   { label: "Pricing Plans", to: "/pricing" },
                   { label: "Refund Policy", to: "/refund-policy" },
-                  { label: "FAQs", to: "/faq" },
+                  { label: "FAQs", scrollId: "faq-section" }, // ⭐ scroll on mobile
                 ]}
                 onNavigate={handleNavigate}
                 scrollToSection={scrollToSection}
@@ -216,7 +235,7 @@ const Navbar = () => {
                 scrollToSection={scrollToSection}
               />
 
-              {/* ----------- Mobile CTA Buttons (FIXED) ----------- */}
+              {/* ----------- Mobile CTA Buttons ----------- */}
               <div className="mt-4 flex flex-col gap-3">
                 <button
                   onClick={() => {
@@ -288,7 +307,10 @@ const MobileMenu = ({
   scrollToSection,
 }) => (
   <div>
-    <button onClick={toggle} className="flex justify-between w-full py-1.5">
+    <button
+      onClick={toggle}
+      className="flex justify-between w-full py-1.5 cursor-pointer"
+    >
       {title}
       <ChevronDown
         size={16}
@@ -306,7 +328,7 @@ const MobileMenu = ({
                 onNavigate();
                 scrollToSection(opt.scrollId);
               }}
-              className="block w-full text-left text-[13px] py-1 text-slate-600 hover:text-blue-700"
+              className="block w-full text-left text-[13px] py-1 text-slate-600 hover:text-blue-700 cursor-pointer"
             >
               {opt.label}
             </button>

@@ -1,8 +1,8 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import { TypeAnimation } from "react-type-animation";
 import SearchCandidateDatabase from "../components/SearchCandidateDatabase";
 
-import landingHero from "../assets/landingHero.png";
 import ola from "../assets/ola.png";
 import licious from "../assets/licious.png";
 import tata from "../assets/tata.png";
@@ -10,6 +10,7 @@ import urbanCompany from "../assets/urbanCompany.png";
 import hdfc from "../assets/hdfc.png";
 import zomato from "../assets/zomato-brand.png";
 import swiggy from "../assets/swiggy.png";
+import jobPOrtalBanner2 from "../assets/jobPOrtalBanner2.png";
 
 import StatsCards from "../components/StatsCards";
 import EasySteps from "../components/EasySteps";
@@ -24,37 +25,66 @@ const Home = () => {
 
   return (
     <main className="bg-slate-50 min-h-[calc(100vh-4rem)]">
-      <section className="w-full bg-slate-50 py-10 flex flex-col items-center gap-6">
-        {/* Banner Image */}
-        <img
-          src={landingHero}
-          alt="Hero"
-          className="
-            w-[95%]
-            max-w-6xl
-            rounded-2xl
-            shadow-lg
-            object-cover
-            md:h-[480px]
-            h-[280px]
-          "
-        />
+      <section className="relative w-full mb-20">
+        {/* Responsive height for mobile */}
+        <div className="relative w-full h-[450px] sm:h-auto aspect-[1200/628] sm:aspect-[1200/628]">
+          <img
+            src={jobPOrtalBanner2}
+            alt="Hero"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
 
-        {/* Buttons below image */}
-        <div className="flex flex-wrap justify-center gap-4 mt-2">
-          <button
-            className="w-40 py-3 bg-blue-700 text-white font-semibold text-sm rounded-xl shadow cursor-pointer"
-            onClick={() => navigate("/choose-role")}
-          >
-            Hire Now
-          </button>
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent"></div>
 
-          <button
-            className="w-40 py-3 border border-blue-700 text-blue-700 font-semibold text-sm rounded-xl cursor-pointer"
-            onClick={() => navigate("/choose-role")}
+          {/* Content – responsive upward movement */}
+          <div
+            className="
+      absolute inset-0 
+      flex items-center px-6 sm:px-16 
+      translate-y-0 
+      sm:translate-y-[-40px] 
+      md:translate-y-[-70px]
+    "
           >
-            Get a Job
-          </button>
+            <div className="max-w-xl text-white">
+              <h1 className="text-3xl sm:text-5xl font-semibold leading-tight drop-shadow-md">
+                <TypeAnimation
+                  sequence={[
+                    "Empowering Businesses with Global Talent",
+                    5000,
+                    "",
+                    500,
+                  ]}
+                  wrapper="span"
+                  speed={40}
+                  deletionSpeed={60}
+                  repeat={Infinity}
+                  cursor={true}
+                />
+              </h1>
+
+              <p className="mt-4 text-sm sm:text-lg opacity-90">
+                A Division of IMTC Payment Solution LLP — Your Trusted Global
+                Recruitment & Manpower Partner
+              </p>
+
+              <div className="mt-6 flex flex-wrap gap-4">
+                <button
+                  onClick={() => navigate("/choose-role")}
+                  className="px-6 py-3 bg-blue-700 text-white font-semibold text-sm rounded-xl shadow cursor-pointer"
+                >
+                  Hire Now
+                </button>
+
+                <button
+                  onClick={() => navigate("/choose-role")}
+                  className="px-6 py-3 bg-white text-blue-700 font-semibold text-sm rounded-xl hover:bg-slate-100 shadow transition cursor-pointer"
+                >
+                  Get a Job
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -106,7 +136,9 @@ const Home = () => {
       <HireSections />
 
       {/* FAQ Section */}
-      <FAQ />
+      <div id="faq-section">
+        <FAQ />
+      </div>
 
       <Footer />
     </main>

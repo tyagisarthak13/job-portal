@@ -101,10 +101,6 @@ const Footer = () => {
           <Link to="/terms" className="cursor-pointer hover:underline">
             Terms & Conditions
           </Link>
-
-          <Link to="/faq" className="cursor-pointer hover:underline">
-            FAQs
-          </Link>
         </div>
 
         {/* Bottom Cards */}

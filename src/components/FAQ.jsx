@@ -138,7 +138,7 @@ const FAQ = () => {
   const faqs = activeTab === "employer" ? employerFaqs : candidateFaqs;
 
   return (
-    <section className="min-h-screen bg-white ">
+    <section className="min-h-screen bg-white mb-10 ">
       <div className="w-[95%] max-w-5xl mx-auto">
         {/* Page Heading */}
         <h1 className="text-3xl sm:text-4xl font-semibold text-slate-900 text-center mb-8">
